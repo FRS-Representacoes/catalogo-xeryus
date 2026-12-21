@@ -239,12 +239,13 @@ const ordem = load("xer-opo-ordem", []).filter(c => pedido[c]);
 function save(){ store("xer-opo-pedido", pedido); store("xer-opo-ordem", ordem); }
 const grupoDe = {}; GRUPOS.forEach(g => g.linhas.forEach(l => l.itens.forEach(c => grupoDe[c] = g)));
 
-$("#dica").innerHTML = `Produtos de <b>oportunidade</b> com desconto já aplicado no preço. Toque no <span class="plus">+</span> para colocar <b>${QMIN} unidades</b> (mínimo por item); toque de novo para mudar a quantidade. Produto com <b>X vermelho</b> está sem estoque. <b>Pedido mínimo: ${brl(MINIMO)} líquido</b> (já com o desconto, sem IPI); o total soma o <b>IPI de ${String(IPI*100).replace(".",",")}%</b>. Tabela Xeryus Oportunidade de ${META.tabela}.`;
+$("#dica").innerHTML = `Produtos de <b>oportunidade</b> com desconto já aplicado no preço. Toque no <span class="plus">+</span> para colocar <b>${QMIN} unidades</b> (mínimo por item); toque de novo para mudar a quantidade. Aqui só aparece o que tem estoque. <b>Pedido mínimo: ${brl(MINIMO)} líquido</b> (já com o desconto, sem IPI); o total soma o <b>IPI de ${String(IPI*100).replace(".",",")}%</b>. Tabela Xeryus Oportunidade de ${META.tabela}.`;
 $("#rodape").textContent = `Estoque de ${META.estoque.replace("-","/")} · sujeito a confirmação · FRS Representações · WhatsApp (44) 99908-1166`;
 
 let atual = load("xer-opo-aba", GRUPOS[0].id);
 if (!GRUPOS.some(g => g.id === atual)) atual = GRUPOS[0].id;
 function tabs(){
+  if (GRUPOS.length < 2){ $("#tabs").hidden = true; return; }
   const n = {};
   for (const c of Object.keys(pedido)) n[grupoDe[c].id] = (n[grupoDe[c].id] || 0) + 1;
   $("#tabs").innerHTML = GRUPOS.map(g => `<button class="tab" role="tab" data-id="${g.id}" aria-selected="${g.id === atual}">${g.nome}${n[g.id] ? `<span class="n">${n[g.id]}</span>` : ""}</button>`).join("");
