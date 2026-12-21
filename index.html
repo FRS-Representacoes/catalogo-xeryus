@@ -30,6 +30,8 @@ header p{margin:4px 0 0;opacity:.75;font-size:13.5px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tab[aria-selected="true"]{border-color:var(--accent);background:var(--soft)}
+a.tab{text-decoration:none;display:inline-block}
+.tab.opo{border-color:var(--ok);color:var(--ok)}
 .tab .n{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:0 7px;font-size:12px;margin-left:4px}
 .busca{display:flex;gap:6px;flex:0 1 220px;min-width:170px}
 .novo{flex:none;border:0;background:#1f6feb;color:#fff;border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px #0003}
@@ -218,7 +220,8 @@ if (!CATS.some(c => c.id === atual)) atual = CATS[0].id;
 function tabs(){
   const n = {};
   for (const c of Object.keys(pedido)) n[P[c].cat] = (n[P[c].cat] || 0) + 1;
-  $("#tabs").innerHTML = CATS.map(c => `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id === atual}">${c.nome}${n[c.nome] ? `<span class="n">${n[c.nome]}</span>` : ""}</button>`).join("");
+  $("#tabs").innerHTML = CATS.map(c => `<button class="tab" role="tab" data-id="${c.id}" aria-selected="${c.id === atual}">${c.nome}${n[c.nome] ? `<span class="n">${n[c.nome]}</span>` : ""}</button>`).join("")
+    + `<a class="tab opo" href="oportunidades.html">Oportunidades</a>`;
 }
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
